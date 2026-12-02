@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIGHTSPRAY MANUAL 2026 — Engineering &amp; Digital Guidelines</title>
+<meta name="description" content="Digital structure files, workstreams, engineering guidelines, case studies and last fitting checks for Lightspray technology.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Lightspray Manual home">
+    <span class="brand-mark">LS</span>
+    <span class="brand-text">LIGHTSPRAY <span class="brand-dim">/ MANUAL 2026</span></span>
+  </a>
+
+  <nav class="topnav" aria-label="Chapters">
+    <a href="#purpose" data-nav="purpose">Purpose</a>
+    <a href="#ch1" data-nav="ch1">01 Digital files</a>
+    <a href="#ch2" data-nav="ch2">02 Workstreams</a>
+    <a href="#ch3" data-nav="ch3">03 General approach</a>
+    <a href="#ch4" data-nav="ch4">04 Case by case</a>
+    <a href="#ch5" data-nav="ch5">05 Last fitting</a>
+  </nav>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <input id="search" type="search" placeholder="Search manual" autocomplete="off" aria-label="Search the manual">
+    <kbd>/</kbd>
+    <div class="search-results" id="searchResults" role="listbox"></div>
+  </div>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="progress"><span id="progressBar"></span></div>
+
+<div class="layout">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Table of contents">
+    <div class="side-head">
+      <span class="eyebrow">INDEX / 2026</span>
+      <p>Engineering &amp; digital guidelines for Lightspray tooling development.</p>
+    </div>
+    <nav class="side-nav">
+      <a class="side-link" href="#overview"><span class="side-num">00</span> Overview</a>
+      <div class="side-sub">
+        <a href="#purpose">Our purpose</a>
+        <a href="#film">Lightspray film</a>
+      </div>
+      <a class="side-link" href="#ch1"><span class="side-num">01</span> Digital structure files</a>
+      <div class="side-sub">
+        <a href="#naming">File naming convention</a>
+        <a href="#orientation">Geometry orientation</a>
+        <a href="#layers">Layer naming</a>
+        <a href="#last-repo">Last repository</a>
+        <a href="#assets">Generate assets</a>
+        <a href="#example-file">Example file</a>
+      </div>
+      <a class="side-link" href="#ch2"><span class="side-num">02</span> Workstreams</a>
+      <a class="side-link" href="#ch3"><span class="side-num">03</span> General approach</a>
+      <div class="side-sub">
+        <a href="#principles">7 core principles</a>
+        <a href="#pretrial">Pre-trial requirements</a>
+      </div>
+      <a class="side-link" href="#ch4"><span class="side-num">04</span> Case by case</a>
+      <div class="side-sub">
+        <a href="#scf">SCF · PBAT / PEBA</a>
+        <a href="#scif">SCIF</a>
+        <a href="#milling">Milling</a>
+        <a href="#injected">Injected footbed</a>
+        <a href="#cases">Helix test log</a>
+      </div>
+      <a class="side-link" href="#ch5"><span class="side-num">05</span> Last fitting check</a>
+    </nav>
+    <div class="side-foot">
+      <span>Source</span>
+      <p>LIGHTSPRAY MANUAL 2026<br>80-page internal guideline</p>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main" id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="overview" data-search="overview introduction manual 2026 contents">
+      <div class="hero-top">
+        <span class="eyebrow">INTERNAL GUIDELINE · EDITION 2026</span>
+        <span class="hero-tag">ON / LIGHTSPRAY</span>
+      </div>
+      <h1>LIGHTSPRAY<br><span>MANUAL</span> <em>2026</em></h1>
+      <p class="hero-lead">A single reference for digital file structure, tooling engineering principles, material-specific guidelines and last-fitting verification across Lightspray development.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#purpose">Why this manual <span>↗</span></a>
+        <a class="btn btn-ghost" href="#ch1">Start reading</a>
+      </div>
+      <span class="hero-mark hero-mark-tl" aria-hidden="true">+</span>
+      <span class="hero-mark hero-mark-br" aria-hidden="true">+</span>
+    </section>
+
+    <!-- PURPOSE -->
+    <section class="purpose" id="purpose" data-search="our purpose standardize align improve shared engineering standards rationale why parameters living reference">
+      <div class="purpose-inner">
+        <div class="purpose-head">
+          <span class="eyebrow">OUR PURPOSE</span>
+          <h2>FROM DEVELOPMENT LEARNING <em>to</em> SHARED ENGINEERING STANDARDS</h2>
+        </div>
+        <div class="purpose-grid">
+          <article class="purpose-card">
+            <div class="pc-top"><span class="pc-icon pc-1">1</span><h3>STANDARDIZE</h3></div>
+            <p class="pc-sub">Establish a common framework</p>
+            <p>Translate recurring Lightspray engineering challenges into practical, consistent design guidelines.</p>
+          </article>
+          <article class="purpose-card">
+            <div class="pc-top"><span class="pc-icon pc-2">2</span><h3>ALIGN</h3></div>
+            <p class="pc-sub">Connect team around standards</p>
+            <p>Create one reference across Tooling, Development, Sourcing, Material and manufacturing counterparts.</p>
+          </article>
+          <article class="purpose-card">
+            <div class="pc-top"><span class="pc-icon pc-3">3</span><h3>IMPROVE</h3></div>
+            <p class="pc-sub">Drive consistency and efficiency</p>
+            <p>Identify risk earlier, reduce avoidable trial iterations and support repeatable quality.</p>
+          </article>
+        </div>
+        <p class="purpose-bridge">Every parameter in this manual exists to serve these three goals — turning what we learn in development into rules the whole chain can rely on.</p>
+        <p class="purpose-note">The manual is a living engineering reference — not a replacement for project-specific validation.</p>
+      </div>
+    </section>
+
+    <!-- FILM -->
+    <section class="film" id="film" data-search="film video lightspray process lighter than humanly possible youtube hellex spraying">
+      <div class="film-blob" aria-hidden="true"></div>
+      <div class="film-inner">
+        <div class="film-head">
+          <span class="eyebrow">THE PROCESS / FILM</span>
+          <h2>Lighter than humanly possible</h2>
+          <p>Watch the Lightspray process in motion before going into the engineering detail.</p>
+        </div>
+        <div class="video-frame" id="videoFrame">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/gkOFlJhZUmc?si=2_5Phza6eN1XKiTU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="film-foot">
+          <span>On | LightSpray™. Lighter Than Humanly Possible.</span>
+          <a href="https://www.youtube.com/watch?v=gkOFlJhZUmc" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 1 ================= -->
+    <section class="chapter" id="ch1" data-search="digital structure files rhino naming convention orientation layers last repository computational design assets">
+      <div class="chapter-head">
+        <span class="chapter-num">01</span>
+        <div>
+          <span class="eyebrow">DIGITAL STRUCTURE FILES</span>
+          <h2>Set up the file correctly, before anything else</h2>
+          <p>Everything downstream — Helix path, tooling, inspection — depends on a consistent file name, a fixed coordinate system and a strict layer structure.</p>
+        </div>
+      </div>
+
+      <!-- NAMING -->
+      <div class="block" id="naming" data-search="file naming convention style colorway modelname season devstage extension example">
+        <div class="block-head"><span class="block-num">1.1</span><h3>Outside Rhino — file naming convention</h3></div>
+        <p class="body">File names follow the sample request. Use the exact five-part structure below, separated by hyphens, with underscores inside the model name.</p>
+
+        <div class="formula">
+          <button class="copy-btn" data-copy="Style#-Colorway-ModelName-Season-DevStage.FileExtension" title="Copy formula">COPY</button>
+          <div class="formula-parts">
+            <span class="tok tok-a">Style#</span><span class="sep">-</span>
+            <span class="tok tok-b">Colorway</span><span class="sep">-</span>
+            <span class="tok tok-c">ModelName</span><span class="sep">-</span>
+            <span class="tok tok-d">Season</span><span class="sep">-</span>
+            <span class="tok tok-e">DevStage</span><span class="sep">.</span>
+            <span class="tok tok-f">FileExtension</span>
+          </div>
+        </div>
+
+        <div class="example-line">
+          <span class="eyebrow">EXAMPLE</span>
+          <code>3UE3001-001-cloud_boom_strike_ls-fw24-cfm.ai</code>
+          <code>3UE3001-001-cloud_boom_strike_ls-fw24-cfm.3dm</code>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Element</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><code class="mono">Style#</code></td><td>Unique identifier for the shoe style — 7 digits</td><td><code>3UE3001</code></td></tr>
+              <tr><td><code class="mono">Colorway</code></td><td>Specific color combination — 3 digits</td><td><code>001</code></td></tr>
+              <tr><td><code class="mono">ModelName</code></td><td>Name or abbreviation of the model, separated by <code>_</code></td><td><code>cloud_boom_strike_ls</code> / <code>CBS1</code></td></tr>
+              <tr><td><code class="mono">Season</code></td><td>Season of release — 4 digits</td><td><code>ss24</code></td></tr>
+              <tr><td><code class="mono">DevStage</code></td><td>Stage of development — 3 digits</td><td><code>lr1</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORIENTATION -->
+      <div class="block" id="orientation" data-search="geometry orientation axes x y z rhino file position space">
+        <div class="block-head"><span class="block-num">1.2</span><h3>Inside Rhino — geometry orientation</h3></div>
+        <p class="body">The file must be positioned in space exactly as shown: <strong>+X</strong> and <strong>+Y</strong> following the ground plane, <strong>−Z</strong> pointing down from the origin. The origin point sits at the standard pickup location used by the robot.</p>
+        <div class="figure-row">
+          <figure class="figure">
+            <img src="page-05.jpg" alt="Coordinate system: +X, +Y and -Z relative to the last" loading="lazy">
+            <figcaption>Coordinate system — +X / +Y / −Z <span>manual p.5</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="page-06.jpg" alt="Rhino file example showing the required position in space" loading="lazy">
+            <figcaption>The file needs to be positioned like this in the space <span>manual p.6</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- LAYERS -->
+      <div class="block" id="layers" data-search="layer naming origin point camplate last bottom unit detail simple base surface plugin input brep mesh nurbs surface size suffix">
+        <div class="block-head"><span class="block-num">1.3</span><h3>Inside Rhino — layer naming</h3></div>
+        <p class="body">Each geometry asset lives in a named layer with a defined plugin input type. Keep the layer tree structure exactly as in the reference file.</p>
+
+        <figure class="figure wide">
+          <img src="page-07.jpg" alt="Rhino layer tree example with last, bottom unit and curve layers" loading="lazy">
+          <figcaption>Reference layer tree <span>manual p.7</span></figcaption>
+        </figure>
+
+        <div class="cards">
+          <article class="layer-card">
+            <div class="card-top"><h4>origin point</h4><span class="badge badge-break">brep / mesh</span></div>
+            <p>Standard part for orientation and the robot pickup mechanism.</p>
+            <span class="card-note">Only one part needed for all sizes.</span>
+          </article>
+          <article class="layer-card">
+            <div class="card-top"><h4>camplate</h4><span class="badge badge-break">brep / mesh</span></div>
+            <p>Standard part for orientation and the robot pickup mechanism.</p>
+            <span class="card-note">Only one part needed for all sizes.</span>
+          </article>
+          <article class="layer-card">
+            <div class="card-top"><h4>last_#</h4><span class="badge">Nurbs Surface</span></div>
+            <p>Final information of the last in the sublayer beneath <code>USM_100</code>; the suffix indicates the size.</p>
+            <span class="card-note">US 6.5M → <code>USM_065</code>. Apply the same convention to all sizes.</span>
+          </article>
+          <article class="layer-card">
+            <div class="card-top"><h4>bottom_unit_detail_#</h4><span class="badge">Nurbs Surface</span></div>
+            <p>All small surfaces of the bottom unit, excluding rubber.</p>
+            <span class="card-note">Example: <code>bottom_unit_detail_ONLS0160</code></span>
+          </article>
+          <article class="layer-card">
+            <div class="card-top"><h4>bottom_unit_simple_</h4><span class="badge">Nurbs Surface</span></div>
+            <p>Simplified surfaces of the BU, excluding rubber, for an initial collision analysis. Lightweight and fast to process.</p>
+            <span class="card-note">Still provides useful insight into potential 3D model issues.</span>
+          </article>
+          <article class="layer-card">
+            <div class="card-top"><h4>base_surface</h4><span class="badge">Nurbs Surface</span></div>
+            <p>Spray surface and last surface. Overlaps spray surface and bottom unit.</p>
+            <span class="card-note">U &amp; V direction must follow the diagram in the source manual.</span>
+          </article>
+        </div>
+
+        <div class="figure-row">
+          <figure class="figure"><img src="page-08.jpg" alt="Origin point layer highlighted" loading="lazy"><figcaption>origin point <span>p.8</span></figcaption></figure>
+          <figure class="figure"><img src="page-10.jpg" alt="Last layer and size suffix highlighted" loading="lazy"><figcaption>last_# / USM_100 <span>p.10</span></figcaption></figure>
+        </div>
+      </div>
+
+      <!-- LAST REPOSITORY -->
+      <div class="block" id="last-repo" data-search="last repository digital last scanned archive 11-009 11-014 sizes developer HQ VN">
+        <div class="block-head"><span class="block-num">1.4</span><h3>Last repository</h3></div>
+        <div class="callout callout-key">
+          <strong>Always use the digital last.</strong>
+          <p>Whenever a style is modelled for Lightspray, use the digital last — never the scanned upper. Download the last from the archive below.</p>
+        </div>
+        <div class="repo-list">
+          <a class="repo" href="https://drive.google.com/drive/folders/1ikzvkDCNg3KXuCjp7B8LnvRHUsksz5Io" target="_blank" rel="noopener">
+            <span class="repo-id">11-009-U-LS</span>
+            <span class="repo-sizes">USM7 → USM14</span>
+            <span class="repo-arrow">↗</span>
+          </a>
+          <a class="repo" href="https://drive.google.com/drive/folders/1XcNH8bSdma12h8Gx52lWBuCHJT4UeaAK" target="_blank" rel="noopener">
+            <span class="repo-id">11-014-U-LS</span>
+            <span class="repo-sizes">USM3.5 → USM7</span>
+            <span class="repo-arrow">↗</span>
+          </a>
+        </div>
+        <p class="body small">For each project, confirm with the corresponding developer (HQ or VN) that the last being used is the correct one.</p>
+      </div>
+
+      <!-- ASSETS -->
+      <div class="block" id="assets" data-search="computational designer generate assets base surface collar curve bonding bottom guide curves rhino layer names">
+        <div class="block-head"><span class="block-num">1.5</span><h3>Computational design — generate assets</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Geometry asset</th><th>Asset format</th><th>Rhino layer name</th></tr></thead>
+            <tbody>
+              <tr><td>Base Surface</td><td><span class="badge">Nurbs Surface</span></td><td><code>base_surface</code></td></tr>
+              <tr><td>Collar Curve</td><td><span class="badge">Nurbs Curve</span></td><td><code>collar_curve</code></td></tr>
+              <tr><td>Bottom Bonding Curve</td><td><span class="badge">Nurbs Curve</span></td><td><code>bonding_bottom_curve</code></td></tr>
+              <tr><td>Guide Curves</td><td><span class="badge">Nurbs Curve / Polyline</span></td><td><code>guide_curves</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="figure wide">
+          <img src="page-17.jpg" alt="Generate assets table from the manual" loading="lazy">
+          <figcaption>Asset generation overview <span>manual p.17</span></figcaption>
+        </figure>
+      </div>
+
+      <!-- EXAMPLE FILE -->
+      <div class="block" id="example-file" data-search="rhino file example link example file springbull helix 3dm">
+        <div class="block-head"><span class="block-num">1.6</span><h3>Rhino file example</h3></div>
+        <p class="body">Use the reference file to check your layer names, orientation and asset setup.</p>
+        <div class="file-card">
+          <span class="file-icon">3DM</span>
+          <div><strong>EXAMPLE_FILE_ONLS0160_Springbull_M10_3D_R2_20260707_Helix file.3dm</strong><span>Reference file · Lightspray</span></div>
+          <a class="btn btn-small" href="https://drive.google.com/open?id=1srOeJwu6f6XxbZagCe557ScqRCo5sUA-" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 2 ================= -->
+    <section class="chapter" id="ch2" data-search="workstreams foaming processes pbat peba scif milling tpee atpu ctc developers roles">
+      <div class="chapter-head">
+        <span class="chapter-num">02</span>
+        <div>
+          <span class="eyebrow">WORKSTREAMS</span>
+          <h2>Lightspray × foaming processes</h2>
+          <p>The manual maps each material route to its foaming process and the teams responsible for development, material and tooling.</p>
+        </div>
+      </div>
+
+      <div class="process-grid">
+        <div class="process"><span class="process-code">SCF</span><h4>PBAT</h4><p>Super-critical foaming. Commercial launch planned FW27 — first large-scale use.</p></div>
+        <div class="process"><span class="process-code">SCIF</span><h4>PEBA / PEBAX</h4><p>Super-critical injection foaming — direct-to-mold, no baby blocker stage.</p></div>
+        <div class="process"><span class="process-code">MILL</span><h4>TPEE · ATPU</h4><p>Milled foam from sheet; development and feasibility stage.</p></div>
+        <div class="process"><span class="process-code">CTC</span><h4>Other routes</h4><p>Additional explorations tracked in the source workstream map.</p></div>
+      </div>
+
+      <figure class="figure wide">
+        <img src="page-21.jpg" alt="Workstreams map: Lightspray and foaming processes" loading="lazy">
+        <figcaption>Original workstream map — process, supplier and responsibility ownership <span>manual p.21</span></figcaption>
+      </figure>
+
+      <div class="callout">
+        <strong>Responsibilities named in the manual</strong>
+        <p>HQ tooling: Melanie Astudillo · VN tooling last: Nhat Bhan · Last supplier: Winhwa · HQ material: Nils Repond, Vincenzo Montano · Developers HQ: Björn, Jonas Hasch, Hugo Lux &amp; Marco Rathlaf.</p>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 3 ================= -->
+    <section class="chapter" id="ch3" data-search="engineering guideline general approach core principles tooling top gauge digital last apex bonding margin sidewall profile pre trial requirements">
+      <div class="chapter-head">
+        <span class="chapter-num">03</span>
+        <div>
+          <span class="eyebrow">ENGINEERING GUIDELINE</span>
+          <h2>General approach</h2>
+          <p>When allocating a project to Lightspray, the tooling's top-gauge design must account for manufacturability. Follow these seven principles.</p>
+        </div>
+      </div>
+
+      <div class="principles" id="principles">
+        <article class="principle"><span class="pnum">01</span><div><h4>Base the tooling on the digital last file</h4><p>Design the top-gauge from the original digital last (Chapter 01), not the scanned upper. <em>Ensures perfect alignment and accurate fitment.</em></p></div></article>
+        <article class="principle"><span class="pnum">02</span><div><h4>Extend sidewalls to the last apex</h4><p>Follow the last and extend sidewalls exactly to the apex — the maximum curvature point before it rotates. <em>Guarantees a smooth transition and prevents helix turbulence that causes poor bonding.</em></p></div></article>
+        <article class="principle"><span class="pnum">03</span><div><h4>Balance sharpness with material limits</h4><p>Keep sidewalls as sharp as possible, but apply a 2 mm radius instead of a true point. <em>Prevents filling issues and excessive foam shrinkage. Foam limits must be reviewed case by case.</em></p></div></article>
+        <article class="principle"><span class="pnum">04</span><div><h4>Maintain a homogeneous profile</h4><p>Avoid large vertical up-and-down fluctuations. Keep the profile consistent and level. <em>Sharp height changes disrupt spraying and create tooling defects.</em></p></div></article>
+        <article class="principle"><span class="pnum">05</span><div><h4>Ensure a perpendicular 12 mm bonding margin</h4><p>Hold a strict 12 mm margin on medial, lateral, toe and heel — measured perpendicular to the last curvature, never straight down. <em>Guarantees helix consistency and optimal bonding.</em></p></div></article>
+        <article class="principle"><span class="pnum">06</span><div><h4>Curve lower walls inward cautiously</h4><p>Curve below the top-gauge toward the last while keeping adequate wall thickness. <em>Promotes a homogeneous helix, but avoid overly thin walls that cause under-curing and demoulding wrinkles.</em></p></div></article>
+        <article class="principle"><span class="pnum">07</span><div><h4>Match last curvature to the helix path</h4><p>The helix follows the last curvature. Any deviation in the midsole sidewall changes spraying distance and angle. <em>Keep the sidewall as close to the last as possible for uniform coating and reliable bonding.</em></p></div></article>
+      </div>
+
+      <div class="figure-row">
+        <figure class="figure"><img src="page-24.jpg" alt="Apex and sidewall transition diagrams" loading="lazy"><figcaption>Apex / sidewall transition <span>p.24</span></figcaption></figure>
+        <figure class="figure"><img src="page-25.jpg" alt="Yes / no examples of bonding margin and profile" loading="lazy"><figcaption>Perpendicular bonding margin <span>p.25</span></figcaption></figure>
+      </div>
+      <figure class="figure wide">
+        <img src="page-26.jpg" alt="Helix filament and last curvature" loading="lazy">
+        <figcaption>Last curvature &amp; helix spraying path <span>manual p.26</span></figcaption>
+      </figure>
+
+      <!-- PRE TRIAL -->
+      <div class="block" id="pretrial" data-search="pre trial helix preparation first trials right bottom units spraying readiness magnet positioning dimensions PU bottom units">
+        <div class="block-head"><span class="block-num">3.1</span><h3>Pre-trial requirements</h3></div>
+        <p class="body">Once tooling is confirmed, communicate these requirements to suppliers so they are ready for Lightspray pre-trials.</p>
+        <div class="checklist">
+          <div class="check"><span class="check-mark">✓</span><div><strong>Correct side</strong><p>Provide <b>right</b> bottom units only — not left. <span>HQ tooling engineering responsible</span></p></div></div>
+          <div class="check"><span class="check-mark">✓</span><div><strong>Spraying readiness</strong><p>BUs fully validated: fit with the last, correct magnet positioning, and verified bonding surface margins. <span>Sourcing tooling engineering + factory responsible</span></p></div></div>
+          <div class="check"><span class="check-mark">✓</span><div><strong>Helix validation</strong><p>Use PU bottom units instead of 3D-printed samples for a representative spraying path. <span>HQ tooling engineering responsible</span></p></div></div>
+        </div>
+        <div class="callout callout-warn"><strong>Key consideration</strong><p>Complete all fit and dimensional checks before shipping samples — otherwise trials are delayed and extra iterations are needed.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 4 ================= -->
+    <section class="chapter" id="ch4" data-search="case by case engineering guidelines scf pbat peba pebax tpee scif milling injected footbed">
+      <div class="chapter-head">
+        <span class="chapter-num">04</span>
+        <div>
+          <span class="eyebrow">CASE BY CASE</span>
+          <h2>Material &amp; process guidelines</h2>
+          <p>Dimensional requirements differ by material and process. Use the section that matches the construction — never a generic rule.</p>
+        </div>
+      </div>
+
+      <!-- SCF -->
+      <div class="block" id="scf" data-search="scf pbat pebax peba tpee bonding margin butterfly mold sidewall thickness undercut parting line thickness">
+        <div class="block-head"><span class="block-num">4.1</span><h3>SCF — PBAT &amp; PEBA / PEBAX / TPEE</h3></div>
+
+        <div class="subhead"><span class="pill pill-dark">PBAT</span><h4>New compound · first commercial launch FW27</h4></div>
+        <p class="body">Limited commercial experience — assess and validate every technical requirement carefully to mitigate risk before commercialisation.</p>
+        <ol class="numbered">
+          <li><strong>Bonding margin (US10):</strong> 12 mm measured perpendicular to the last surface, following the apex and final curvature — not along a straight line.</li>
+          <li><strong>Midsole thickness &amp; screws:</strong> verify thickness so screws do not perforate. Top gauge at toe and heel must stay perpendicular to the last.</li>
+          <li><strong>BUTTERFLY mold:</strong> keep the current orientation. The existing three-plate configuration already works; inverting adds demoulding risk with little benefit.</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <caption>PBAT — sidewall structure by core height</caption>
+            <thead><tr><th>Core height</th><th>Top thickness</th><th>Undercut</th><th>Sidewall thickness</th></tr></thead>
+            <tbody>
+              <tr><td>10–15 mm</td><td>≥ 1.75 mm</td><td>&lt; 1.0 mm</td><td>≥ 4.0 mm, measured 5.0 mm from mold opening</td></tr>
+              <tr><td>20 mm</td><td>≥ 2.0 mm</td><td>&lt; 1.5 mm</td><td>≥ 5.0 mm, measured 6.0 mm from mold opening</td></tr>
+              <tr><td>25 mm</td><td>≥ 2.0 mm</td><td>&lt; 2.0 mm</td><td>≥ 6.0 mm, measured 7.0 mm from mold opening</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini"><span class="eyebrow">PARTING LINE</span><p>At the most protruding undercut point on top of the sidewall. Prefer a flat area; minimum thickness ≥ 4.0 mm. Toe gauge in section A–A′ undercut ≤ 1.5 mm.</p></div>
+          <div class="mini"><span class="eyebrow">THICKNESS LIMIT</span><p>Avoid locally excessive thickness. Without perforations or windows, keep maximum thickness within 30 mm — higher stacks give uncontrolled foam and overheating.</p></div>
+        </div>
+
+        <div class="figure-row">
+          <figure class="figure"><img src="page-30.jpg" alt="PBAT sidewall structure and undercut" loading="lazy"><figcaption>Sidewall / undercut <span>p.30</span></figcaption></figure>
+          <figure class="figure"><img src="page-33.jpg" alt="PBAT parting line location" loading="lazy"><figcaption>Parting line <span>p.33</span></figcaption></figure>
+        </div>
+
+        <div class="subhead"><span class="pill">PEBA</span><h4>PEBA · PEBAX · TPEE</h4></div>
+        <p class="body">Proven lightweight, high energy return and good compression set — but delicate. Protect the construction and bonding to avoid long-term durability issues.</p>
+        <ul class="bullets">
+          <li><strong>Bonding margin:</strong> 12 mm perpendicular to the last (US10), following apex and natural curvature.</li>
+          <li><strong>Thickness:</strong> check screw positioning; avoid perforation when stack height is ≤ 10 mm.</li>
+          <li><strong>Mold opening:</strong> for continuous midsoles with no clouds passing through, an upside-down mold can be considered — but assess undercuts case by case with supplier and mold shop.</li>
+          <li><strong>Section A–A′:</strong> toe gauge undercut ≤ 1.5 mm to avoid demoulding issues.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption>PEBA / PEBAX / TPEE — sidewall structure</caption>
+            <thead><tr><th>Core height</th><th>Wall / top thickness</th><th>Undercut</th><th>Radii</th></tr></thead>
+            <tbody>
+              <tr><td>10–15 mm</td><td>≥ 2.0 mm, measured 15.0 mm from footbed</td><td>&lt; 2.0 mm</td><td>Top gauge 2.0 mm · matching 2nd midsole R3.5–5 mm</td></tr>
+              <tr><td>20 mm</td><td>≥ 2.5 mm, measured 20 mm from footbed</td><td>≤ 2.0 mm</td><td>Top gauge 2.0 mm · matching R3.5–5 mm</td></tr>
+              <tr><td>25 mm</td><td>= 2.5 mm, measured 20 mm from footbed</td><td>≤ 2.0 mm</td><td>Top gauge 2.0 mm · matching R3.5–5 mm max</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini"><span class="eyebrow">UPSIDE-DOWN 3-PLATE MOLD</span><p>Required when the top edge curves inward by more than 0.8 mm. Bottom edge radius ≈ R3.5 (below R5); heel can accommodate R10. Benefits top-edge control; risks visible parting lines, colour differences and incomplete filling.</p></div>
+          <div class="mini"><span class="eyebrow">PROS / CONS</span><p>Better top-edge alignment with the last, but sharp thin edges are hard to mould consistently → yellowing, rounded edges and dimensional variation. Define clear tolerances and acceptance criteria.</p></div>
+        </div>
+
+        <div class="figure-row">
+          <figure class="figure"><img src="page-37.jpg" alt="Upside-down mold configuration" loading="lazy"><figcaption>Upside-down mold <span>p.37</span></figcaption></figure>
+          <figure class="figure"><img src="page-42.jpg" alt="Mold construction considerations" loading="lazy"><figcaption>Mold construction <span>p.42</span></figcaption></figure>
+        </div>
+      </div>
+
+      <!-- SCIF -->
+      <div class="block" id="scif" data-search="scif supercritical injection foaming sidewall height top edge thickness undercut 3mm 0.6 0.8">
+        <div class="block-head"><span class="block-num">4.2</span><h3>SCIF — supercritical injection foaming</h3></div>
+        <p class="body">Direct injection molding with supercritical nitrogen (N₂). No baby blocker stage — material is injected and foamed directly inside the final mold.</p>
+        <div class="process-grid three">
+          <div class="process"><span class="process-code">+</span><h4>Simplified process</h4><p>Fewer steps and less material handling.</p></div>
+          <div class="process"><span class="process-code">+</span><h4>Direct to mold</h4><p>Foaming and shaping happen simultaneously.</p></div>
+          <div class="process"><span class="process-code">!</span><h4>Key challenge</h4><p>Control foam expansion, dimensional stability and consistency in complex geometry.</p></div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><span class="eyebrow">SIDEWALL DESIGN</span><ul class="bullets compact"><li>Previously limited to 25 mm — ON-243 LS shows taller structures are achievable.</li><li>Minimum top edge thickness: <b>1.5 mm</b>.</li><li>Flat or rounded edges preferred. No sharp corners.</li><li>Evaluate taller sidewalls individually.</li></ul></div>
+          <div class="mini"><span class="eyebrow">LIMITS</span><ul class="bullets compact"><li>Maximum undercut: <b>3 mm</b>.</li><li>Sidewall thickness: <b>0.6–0.8 mm</b> measured from the footbed.</li><li>Avoid excessive undercuts and sharp transitions.</li></ul></div>
+        </div>
+        <figure class="figure wide"><img src="page-46.jpg" alt="SCIF sidewall design guidelines" loading="lazy"><figcaption>SCIF sidewall structure <span>manual p.46</span></figcaption></figure>
+      </div>
+
+      <!-- MILLING -->
+      <div class="block" id="milling" data-search="milling milled foam shincell cnc internal radius r5 slab lines top gauge development status">
+        <div class="block-head"><span class="block-num">4.3</span><h3>Milling — foam from sheet</h3></div>
+        <p class="body">An alternative midsole route for Lightspray using advanced foam from Shincell. The midsole is milled directly from a pre-foamed block — no additional foaming during shaping.</p>
+        <div class="mini-grid">
+          <div class="mini"><span class="eyebrow">WHY IT MATTERS</span><ul class="bullets compact"><li>Preserves original foam properties — no extra thermal/expansion cycle.</li><li>High-performance potential for elite and Olympic-level applications.</li><li>Precise geometry changes without dedicated production molds.</li></ul></div>
+          <div class="mini"><span class="eyebrow">STATUS &amp; LIMITS</span><ul class="bullets compact"><li>Not yet commercial-scale; development / feasibility phase.</li><li>Internal corners round out — minimum radius <b>R5 mm</b>.</li><li>Visible foam-slab interface lines are acceptable if function is unaffected.</li><li>Testing results on fit and mechanics expected mid-November 2026.</li></ul></div>
+        </div>
+        <div class="callout"><strong>Benefit:</strong> extremely thin, precise top gauge that closely follows last curvature — minimal gaps at the bonding interface.</div>
+        <figure class="figure wide"><img src="page-50.jpg" alt="Milled top midsole detail" loading="lazy"><figcaption>Milled top midsole / Shincell foam <span>manual p.50</span></figcaption></figure>
+      </div>
+
+      <!-- INJECTED -->
+      <div class="block" id="injected" data-search="injected part footbed tpu cage stockfitting bonding margin 6-8 mm hardness 85a overmolding pa12 bsr20">
+        <div class="block-head"><span class="block-num">4.4</span><h3>Injected part footbed — TPU cage</h3></div>
+        <p class="body">An alternative bonding interface using an injection-moulded TPU cage. Softer injected TPU has minimal shrinkage, improving last fit and bonding consistency. Still under investigation.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Challenge</th><th>Recommendation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Stockfitting</strong><br>Hard to align the cage with the midsole, especially at the toe; no positioning references.</td><td>Complete plate-to-midsole assembly before attaching the cage. Add a shallow positioning recess and visible alignment marks.</td></tr>
+              <tr><td><strong>Assembly</strong><br>Alignment markings need adjustment; no standardised positioning holes.</td><td>Shift alignment line backward or add 0.25 mm raised lips. Introduce punch holes on all plates.</td></tr>
+              <tr><td><strong>Bonding</strong><br>Insufficient wrap around the cage at the forefoot; TPU ≈240 °C vs BSR20 (PA12) ≈270 °C.</td><td>Maintain a <b>6–8 mm</b> bonding margin. Investigate primers / surface treatments and validate with trials.</td></tr>
+              <tr><td><strong>Overmolding</strong><br>Bleeding, trapped air and visible defects in transparent TPU.</td><td>Review injection parameters, compatibility and venting. Prefer opaque, darker colours.</td></tr>
+              <tr><td><strong>Hardness</strong><br>Soft TPU deforms; PEBAX from GuoSheng shows wrinkles.</td><td>Increase TPU hardness to <b>85A</b> (initial trials improved). Add surface texturing; review pressing parameters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="figure wide"><img src="page-55.jpg" alt="Injected TPU cage exploration" loading="lazy"><figcaption>Injected TPU cage exploration <span>manual p.55</span></figcaption></figure>
+      </div>
+
+      <!-- CASE LOG -->
+      <div class="block" id="cases" data-search="helix test risks concerns case log LA28 bonding margin magnets last fit spray file alias version">
+        <div class="block-head"><span class="block-num">4.5</span><h3>Helix test — risk log</h3></div>
+        <p class="body">Selected cases from the manual. Each entry records the issue, root cause and the proposed fix used in trials.</p>
+
+        <div class="case-grid">
+          <article class="case"><span class="case-meta">MAR 11 · V1 · ONLS0168_LR1_USM100 / 065</span><h4>Hero LS — Most Simple</h4><p class="case-issue">8 mm bonding margin in toe area; forefoot top curve too low.</p><p><b>Risk:</b> overspray and concave surfaces disrupting the spray path → visible lines, uneven coverage, delamination.</p><p><b>Fix:</b> optimise the helix path and raise the forefoot bonding curve to follow the last.</p></article>
+          <article class="case"><span class="case-meta">MAR 10 · V1 · ONLS0159_LR1_USM100 / 065</span><h4>Volt 3 — The Bull LS</h4><p class="case-issue">3 mm lateral gap; magnet pins misaligned.</p><p><b>Risk:</b> poor bonding contact, delamination, toe spring-back.</p><p><b>Fix:</b> refine BU geometry, correct magnet positions, add crosshair references and lower the heel notch to avoid robot collision.</p></article>
+          <article class="case"><span class="case-meta">MAR 13 · V1 · ONLS0163_LR1_USM_100</span><h4>Cloudspike Arion 2 — Sprint C1</h4><p class="case-issue">BU does not stay on last; toe bonding 5–6 mm; magnet pin penetrates BU.</p><p><b>Risk:</b> cannot spray; insufficient bonding; local material damage.</p><p><b>Fix:</b> review carbon plate stiffness and pin length; achieve the 12 mm (US10) target before trials.</p></article>
+          <article class="case"><span class="case-meta">MAR 17 · V2 · ONLS0163_LR1_USM_100</span><h4>Cloudspike Arion 2 — Sprint C1</h4><p class="case-issue">BU does not fit the last (stiff carbon plate).</p><p><b>Workaround:</b> release the carbon plate, re-bond after spraying, avoid magnets, use double-sided tape, target 10 mm bonding. Use the validated LEFT sample as reference.</p></article>
+          <article class="case"><span class="case-meta">MAR 30 · V1 · ONLS0163_C1_CP</span><h4>Cloudspike Arion 2 — WIP</h4><p class="case-issue">Double-pass caging exploration.</p><p><b>Setup:</b> variable speed 40–150 mm/s, existing C1 base helix, transparent 3D-printed BU, air-weld 10/10.</p><p><b>Next:</b> evaluate fit, spraying consistency and construction feasibility.</p></article>
+          <article class="case"><span class="case-meta">MAR 24 · V3 · ONLS0165_LR1_USM_065</span><h4>Citius 3 EXO LS — Molded</h4><p class="case-issue">BU does not fit toe, medial or lateral sides (C-grade, blisters); misaligned magnets.</p><p><b>LR1 workaround:</b> longer Sprint last, controlled heat reshaping, double-sided tape, weld airflow 15. <b>LR2:</b> correct toe and sidewall geometry and magnet positions.</p></article>
+        </div>
+        <div class="callout callout-warn"><strong>Recurring lesson</strong><p>Where the BU cannot be secured reliably, the temporary workaround is double-sided tape and no magnets — but LR2 must fix the root cause: BU-to-last geometry, magnet positions and consistent 12 mm bonding.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 5 ================= -->
+    <section class="chapter" id="ch5" data-search="last fitting check inspection last cross marks top gauge height gap tolerance heating rejection SOP">
+      <div class="chapter-head">
+        <span class="chapter-num">05</span>
+        <div>
+          <span class="eyebrow">LAST FITTING CHECK</span>
+          <h2>Verify the bottom unit on an inspection last</h2>
+          <p>The Lightning team developed dedicated inspection lasts to standardise quality checks and keep the fit between last and midsole consistent across production.</p>
+        </div>
+      </div>
+
+      <div class="mini-grid">
+        <div class="mini"><span class="pill">+IC</span><h4>With top-cloth cavity</h4><p>For incoming midsole inspection.</p></div>
+        <div class="mini"><span class="pill">+I</span><h4>Without cavity</h4><p>For stock-fit inspection.</p></div>
+      </div>
+
+      <p class="body">Both include positioning features and reference lines to assess alignment, top-line height and gaps. The dedicated last with holes makes it possible to verify the cross marks on the BU footbed — with the standard production last this is extremely difficult. The production last is suitable mainly for top-gauge height, length and overall fit.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Inspection acceptance criteria</caption>
+            <thead><tr><th>Check</th><th>Requirement</th></tr></thead>
+            <tbody>
+              <tr><td>Positioning &amp; alignment</td><td>Forefoot and heel inspection holes align with BU cross marks; marks stay centred in the holes.</td></tr>
+              <tr><td>Top-line tolerance</td><td>Three reference lines 1.0 mm apart → permissible height variation ±1.0 mm.</td></tr>
+              <tr><td>Gap inspection</td><td>Last fits snugly against the midsole top surface; maximum gap 1.0 mm around the perimeter.</td></tr>
+              <tr><td>1.0–2.0 mm gap</td><td>Requires a heating process.</td></tr>
+              <tr><td>&gt; 2.0 mm gap</td><td>Part rejection, according to the established SOP.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      <div class="figure-row">
+        <figure class="figure"><img src="page-76.jpg" alt="Inspection last with positioning holes" loading="lazy"><figcaption>Inspection last / cross-mark verification <span>p.76</span></figcaption></figure>
+        <figure class="figure"><img src="page-78.jpg" alt="Top gauge checking acceptance examples" loading="lazy"><figcaption>Top gauge checking <span>p.78</span></figcaption></figure>
+      </div>
+      <div class="callout callout-warn"><strong>Watch out</strong><p>Incorrect last positioning can produce false acceptance or rejection. Midsole shrinkage or deformation affects top-line consistency. Apply the same procedure and criteria at every supplier.</p></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>
+        <span class="brand-mark">LS</span>
+        <h3>LIGHTSPRAY MANUAL <em>2026</em></h3>
+        <p>Web version of the internal guideline. Built for quick reference during development, tooling reviews and supplier discussions.</p>
+      </div>
+      <div class="footer-links">
+        <span class="eyebrow">JUMP TO</span>
+        <a href="#top">Back to top ↑</a>
+        <a href="#purpose">Our purpose</a>
+        <a href="#film">Lightspray film</a>
+        <a href="#ch1">Digital structure files</a>
+        <a href="#ch3">General approach</a>
+        <a href="#ch4">Case by case</a>
+        <a href="#ch5">Last fitting check</a>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">✕</button>
+  <img id="lightboxImg" alt="">
+</div>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
